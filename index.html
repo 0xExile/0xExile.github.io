@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>0xExile | Terminal</title>
+    <style>
+        body {
+            background-color: #050505;
+            color: #00ff41;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .terminal {
+            width: 100%;
+            max-width: 700px;
+            background: #000;
+            border: 2px solid #00ff41;
+            padding: 25px;
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.15);
+            border-radius: 5px;
+        }
+        .header { border-bottom: 1px solid #333; margin-bottom: 20px; padding-bottom: 10px; }
+        .savage-text { color: white; font-weight: bold; text-shadow: 0 0 5px #00ff41; }
+        textarea {
+            width: 100%;
+            background: #111;
+            color: #00ff41;
+            border: 1px solid #333;
+            padding: 15px;
+            font-family: inherit;
+            margin-top: 15px;
+            outline: none;
+            resize: vertical;
+        }
+        button {
+            background: #00ff41;
+            color: #000;
+            border: none;
+            padding: 12px 25px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+            transition: 0.3s;
+        }
+        button:hover { background: white; box-shadow: 0 0 15px white; }
+        .result-area { margin-top: 20px; min-height: 30px; font-weight: bold; }
+        .cursor { display: inline-block; width: 10px; height: 18px; background: #00ff41; animation: blink 1s infinite; vertical-align: middle; }
+        @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    </style>
+</head>
+<body>
+
+<div class="terminal">
+    <div class="header">
+        <p>> [ ACCESS GRANTED ]</p>
+        <p>> IDENTITY: <span class="savage-text">0xExile</span></p>
+        <p>> STATUS: <span style="color: #ff3e3e;">HUNTING BLACK HATS</span></p>
+    </div>
+
+    <p>> INPUT SUSPICIOUS PAYLOAD FOR SCANNING...</p>
+    
+    <textarea id="scamInput" placeholder="Paste email, SMS, or link here..." rows="5"></textarea>
+    
+    <button onclick="runExileScan()">INITIATE AI SCAN</button>
+
+    <div class="result-area" id="resultDisplay">> WAITING FOR INPUT<span class="cursor"></span></div>
+</div>
+
+<script>
+    function runExileScan() {
+        const input = document.getElementById('scamInput').value.toLowerCase();
+        const display = document.getElementById('resultDisplay');
+        
+        display.innerHTML = "> ANALYZING PACKETS...";
+        display.style.color = "#00ff41";
+
+        setTimeout(() => {
+            // Savage logic to catch the 'Princes' and 'Swindles'
+            const threats = ["nigeria", "prince", "urgent", "bank", "lottery", "winner", "account", "money", "prize", "spam"];
+            let found = threats.filter(word => input.includes(word));
+
+            if (found.length > 0) {
+                display.style.color = "#ff3e3e";
+                display.innerHTML = "!! ALERT !! PHISHING MARKERS FOUND: [" + found.join(", ") + "]";
+            } else if (input.trim() === "") {
+                display.innerHTML = "> ERROR: NO DATA PROVIDED.";
+            } else {
+                display.style.color = "#00ff41";
+                display.innerHTML = "> SCAN COMPLETE: NO KNOWN THREATS DETECTED.";
+            }
+        }, 800); // 0.8 second delay to make it look like it's "thinking"
+    }
+</script>
+
+</body>
+</html>
